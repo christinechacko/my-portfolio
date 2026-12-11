@@ -1074,3 +1074,8 @@ input, textarea, select { font: inherit; }
   .hc .sound-btn, .hc .contrast-btn, .hc .proto-note { color: #fbf3e4; font-size: .66rem; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
   .sound-btn, .contrast-btn { padding: .5rem 0; }   /* bigger tap target */
 }
+
+/* Notes in the textbook: plain blocks (not a grid), so a bullet never gets
+   split across the two pages. */
+.pt-notes { display: block; }
+.pt-notes li { display: block; margin-bottom: .9rem; break-inside: avoid; page-break-inside: avoid; }
