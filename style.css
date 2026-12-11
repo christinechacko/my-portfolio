@@ -1079,3 +1079,27 @@ input, textarea, select { font: inherit; }
    split across the two pages. */
 .pt-notes { display: block; }
 .pt-notes li { display: block; margin-bottom: .9rem; break-inside: avoid; page-break-inside: avoid; }
+
+/* ---------- lip balm: just the tube, bigger, with a paper tag ---------- */
+.sheet[data-kind="balm"] { width: min(460px, 92vw); background: none; box-shadow: none; padding: 0; overflow: visible; }
+.sheet[data-kind="balm"] .sheet-body { background: none; padding: 0; overflow: visible; }
+.balm-scene { position: relative; height: min(440px, 70dvh); }
+.balm-big {
+  position: absolute; left: 14%; top: 0; height: 78%; width: auto;
+  transform: rotate(-24deg); transform-origin: 50% 40%;
+  filter: drop-shadow(10px 18px 12px rgba(0,0,0,.45));
+}
+.balm-string { position: absolute; left: 38%; top: 58%; width: 18%; height: 2px; background: #d8c8ad; transform: rotate(24deg); transform-origin: left; }
+.balm-tag {
+  position: absolute; right: 2%; bottom: 4%; width: 58%;
+  background: #fbf8f1; padding: 1rem 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,.35);
+  transform: rotate(3deg); font-size: .85rem; line-height: 1.5;
+}
+.sheet .balm-tag h2 { font-size: calc(1.4rem * var(--hand-scale, 1)); margin: 0 0 .4rem; }
+@media (max-width: 700px) {
+  .balm-scene { height: 62dvh; }
+  .balm-big { height: 66%; left: 10%; }
+  .balm-tag { width: 78%; right: 0; font-size: .8rem; }
+}
+/* the lip balm has no page of its own, so dim the table more behind it */
+body:has(.inspect:not([hidden]) .sheet[data-kind="balm"]) .sheet-backdrop { background: rgba(15, 12, 8, .78); }
