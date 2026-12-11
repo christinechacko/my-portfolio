@@ -1058,3 +1058,19 @@ input, textarea, select { font: inherit; }
   .gym-head { grid-template-columns: 1fr; gap: .5rem; }
   .gym-head .hevy-chart { width: 75%; }
 }
+
+/* Give every object its own layer, so its drop shadow moves with it while
+   dragging instead of leaving smudges behind (a browser repaint bug). */
+.obj { will-change: transform; backface-visibility: hidden; }
+
+/* Phones: the ruler numbers fill the mat's bottom edge, so the switches and
+   the "try dragging things" note sit just below the mat, on the desk. */
+@media (max-width: 700px) {
+  .mat { margin-bottom: 2.4rem; }
+  .mat-switches, .proto-note { bottom: -1.9rem; }
+  .mat-switches { left: 0; }
+  .proto-note { right: 0; width: auto; }
+  .sound-btn, .contrast-btn, .proto-note,
+  .hc .sound-btn, .hc .contrast-btn, .hc .proto-note { color: #fbf3e4; font-size: .66rem; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+  .sound-btn, .contrast-btn { padding: .5rem 0; }   /* bigger tap target */
+}
