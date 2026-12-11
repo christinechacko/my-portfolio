@@ -1,3 +1,10 @@
+// ---------- analytics ----------
+// Sends a named event to Google Analytics (if it loaded; ad blockers often stop it).
+// item = which thing on the table, e.g. "photos" or "work".
+function track(event, params = {}) {
+  if (typeof window.gtag === "function") window.gtag("event", event, params);
+}
+
 // ============================================================
 // I SPY TABLE — prototype behavior
 // ============================================================
@@ -306,6 +313,7 @@ function zoom(obj, backwards) {
 }
 
 function openSheet(name, opener) {
+  track("open_item", { item: name });
   const tpl = document.getElementById("t-" + name);
   if (!tpl) return;
   sheetBody.replaceChildren(tpl.content.cloneNode(true));
@@ -439,6 +447,7 @@ sheetBody.addEventListener("submit", async e => {
     });
     if (!res.ok) throw new Error(res.status);
     status.textContent = "sealed and sent. thanks for writing, I'll write back soon.";
+    track("letter_sent");
     await wait(1600);
     closeSheet();   // the letter goes back into the envelope
   } catch {
@@ -491,6 +500,7 @@ function markFound(name) {
 // sticker, thrown up from the I Spy card and falling over the table.
 let celebrateWhenClosed = false;
 function confetti() {
+  track("found_everything");
   announce("you found everything!");
   if (reduceMotion.matches) return;
   const colors = ["#e6898a", "#2f5fd0", "#f3c64b", "#7fb6d9", "#c8312c"];
@@ -612,7 +622,7 @@ function checkTidy() {
   for (let i = 0; i < objects.length; i++)
     for (let j = i + 1; j < objects.length; j++)
       if (overlaps(objects[i], objects[j])) { piled.add(objects[i]); piled.add(objects[j]); }
-  if (piled.size === 0) { if (!thanked) { tidyNote.hidden = tidyDim.hidden = false; tidyNote.querySelector("button").focus(); } return; }
+  if (piled.size === 0) { if (!thanked) { track("tidied_table"); tidyNote.hidden = tidyDim.hidden = false; tidyNote.querySelector("button").focus(); } return; }
   // Almost there: everything's been moved, but some things are still on top of
   // each other. Give those a little wiggle as a hint.
   piled.forEach(o => {
@@ -645,6 +655,7 @@ sheetBody.addEventListener("click", e => {
     folder.classList.add("open");
     finder.classList.add("viewing");
     title.textContent = "things i've built › " + tab.querySelector("span").textContent.trim();
+    track("open_project", { project: tab.querySelector("span").textContent.trim() });
     back.disabled = false;
     back.focus();
     return;
