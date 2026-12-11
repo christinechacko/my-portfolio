@@ -1,50 +1,728 @@
 <!doctype html>
 <html lang="en">
-  <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3CD8F32YST"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-3CD8F32YST');
-  </script>
-    <meta name="description" content="Christine Chacko: product marketer, computer engineer, and creative. Explore her marketing and design work.">
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/public/favicon.svg" sizes="any" type="image/svg+xml" />
-    <link rel="stylesheet" href="/src/style.css">
-    <script defer src="/src/main.jsx"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>christine chacko</title>
-    <!-- merriweather font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap" rel="stylesheet">
-  </head>
-  
-  <body class=" page-grid home">
-      <h1>christine chacko</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>christine chacko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- One font everywhere: IBM Plex Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="fonts.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
 
-      <div class="confetti" id= "fig_flower">
-        <img  src="/public/fig_flower_art.svg" >
-        <a href="/design" class="main-nav">design</a>
-      </div>
+<main class="mat" aria-label="a table of christine's things. click things to explore, drag them around.">
 
-      <div class="confetti" id= "tote_star_about">
-        <img  src="/public/tote_star_about.svg">
-        <a href="/about" class="main-nav">about</a>
-      </div>
-      
+  <!-- ============================================================
+       Every object is a <button class="obj"> with:
+         data-open  = which <template> below it opens
+         data-label = the little handwritten tag shown on hover
+         style      = position on the mat (desktop: --x --y --w --r,
+                      phone: --mx --my --mw), all in % of the mat
+       PLACEHOLDERS: swap each <svg> for a cut-out photo of the real thing.
+       ============================================================ -->
 
-      <div class="confetti" id= "cardigan_blob3">
-        <img  src="/public/cardigan_blob_marketing.svg" >
-        <a href="/marketing" class="main-nav">marketing</a>
-      </div>
+  <!-- the page's name, for screen readers and search; visually it lives on the journal -->
+  <h1 class="visually-hidden">christine chacko</h1>
 
-      <div class="confetti" id= "raisin_tri">
-        <img  src="/public/raisin_tri_design.svg" >
-        <a href="/contact" class="main-nav">contact</a>
+  <!-- I Spy riddle card -->
+  <aside class="riddle" style="--x:35.5;--y:33;--w:21;--r:2;--mx:4;--my:74.9;--mw:60;">
+    <p class="riddle-title">I spy…</p>
+    <ul>
+      <li data-find="photos">a camera on a pile of prints,</li>
+      <li data-find="art">a round watercolor brush,</li>
+      <li data-find="patterns">yarn saved for a winter project,</li>
+      <li data-find="about">a polaroid of me,</li>
+      <li data-find="where">a postcard from home,</li>
+      <li data-find="work">a laptop of things I've made,</li>
+      <li data-find="contact">and a letter for you.</li>
+    </ul>
+    <p class="riddle-bonus">bonus finds: <span class="bonus-count">0</span>/<span class="bonus-total">0</span></p>
+    <p class="riddle-done" hidden>you found everything ✶</p>
+  </aside>
+
+  <!-- tidy-up easter egg note (shown by script.js) -->
+  <div class="tidy-dim" hidden></div>
+  <div class="tidy-note" role="status" hidden>
+    <p>thanks for tidying up ♡<br>it'll be a mess again by tomorrow.</p>
+    <button type="button" class="welcome-btn">you're welcome</button>
+  </div>
+
+  <!-- ===================== MAIN FINDS ===================== -->
+
+  <!-- film camera on a pile of prints → photos. Camera = Christine's Kodak Star 275.
+       The prints are a preview of what's inside; they move with the camera. -->
+  <button class="obj camera-pile" data-open="photos" data-label="film photos"
+          style="--x:4;--y:7;--w:19;--r:-4;--mx:4;--my:0.9;--mw:48;">
+    <img class="print" src="assets/film/wave.jpg" alt="" style="--px:2%;--py:6%;--pr:-10deg;">
+    <img class="print" src="assets/film/crystals-window.jpg" alt="" style="--px:26%;--py:2%;--pr:8deg;">
+    <img class="print" src="assets/sf.webp" alt="" style="--px:8%;--py:24%;--pr:4deg;">
+    <img class="print" src="assets/sunset.webp" alt="" style="--px:30%;--py:30%;--pr:-6deg;">
+    <img class="camera" src="assets/objects/kodak-star-275.png" alt="">
+  </button>
+
+
+  <!-- laptop → things i've built (work + side projects). Christine's own MacBook (her photo, cropped). -->
+  <button class="obj laptop" data-open="work" data-label="things i've built"
+          style="--x:59;--y:3;--w:19;--r:4;--mx:4;--my:18.9;--mw:46;">
+    <img src="assets/objects/macbook-mine.png" alt="">
+  </button>
+
+  <!-- yarn → crochet patterns. Christine's Knitting for Olive yarn (her photo, cut out) -->
+  <button class="obj" data-open="patterns" data-label="crochet patterns"
+          style="--x:4;--y:64;--w:7.5;--r:0;--mx:71;--my:46.3;--mw:21;--img-r:-9deg;">
+    <img src="assets/objects/yarn-knitting-for-olive.png" alt="">
+  </button>
+
+  <!-- polaroid of Christine → about -->
+  <button class="obj polaroid" data-open="about" data-label="about me"
+          style="--x:42;--y:70;--w:10;--r:-7;--mx:36;--my:46.3;--mw:30;">
+    <span class="pol-card"><img src="assets/me-polaroid.jpg" alt=""><span class="pol-cap">me ☺</span></span>
+  </button>
+
+  <!-- paintbrush → art. Christine's Princeton Aqua Elite round (product photo for now) -->
+  <button class="obj brush" data-open="art" data-label="paintings & drawings"
+          style="--x:18;--y:80;--w:24;--r:-10;--mx:4;--my:54.9;--mw:58;">
+    <img src="assets/objects/brush-princeton.png" alt="">
+  </button>
+
+  <!-- postcard → where i am -->
+  <button class="obj" data-open="where" data-label="where i am right now"
+          style="--x:62;--y:62;--w:17;--r:-6;--mx:4;--my:63.4;--mw:48;">
+    <!-- A real vintage postcard when there is one for the current city (POSTCARDS in script.js) -->
+    <img class="postcard-img" src="assets/objects/postcard-sf-vintage.jpg" alt="">
+    <!-- Otherwise: a drawn "large letter" postcard. The big letters are filled with
+         Christine's own film photo of the city. City name + photo come from
+         WHERE_I_AM / POSTCARDS in script.js; the scene below is drawn for San Francisco. -->
+    <svg viewBox="0 0 230 155" aria-hidden="true">
+      <defs>
+        <linearGradient id="pc-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5f9fd6"/><stop offset=".7" stop-color="#bfe0ee"/><stop offset="1" stop-color="#fbe3b0"/>
+        </linearGradient>
+        <pattern id="pc-photo" patternUnits="userSpaceOnUse" x="0" y="58" width="230" height="44">
+          <image class="postcard-photo" href="assets/sf.webp" width="230" height="44" preserveAspectRatio="xMidYMid slice"/>
+        </pattern>
+        <filter id="pc-shadow" x="-5%" y="-20%" width="110%" height="150%">
+          <feDropShadow dx="2" dy="2.5" stdDeviation="0" flood-color="#1f1d1a" flood-opacity=".85"/>
+        </filter>
+        <clipPath id="pc-card"><rect x="5" y="5" width="220" height="145" rx="3"/></clipPath>
+      </defs>
+      <g clip-path="url(#pc-card)">
+        <rect x="0" y="0" width="230" height="155" fill="url(#pc-sky)"/>
+        <!-- fog + hills -->
+        <path d="M0 116 Q30 96 62 108 Q96 92 130 106 Q170 90 230 104 V130 H0Z" fill="#6f9d72"/>
+        <path d="M0 112 Q40 104 80 110 Q130 102 180 109 Q210 104 230 108 V116 H0Z" fill="#fff" opacity=".55"/>
+        <!-- bay -->
+        <rect x="0" y="120" width="230" height="40" fill="#2f63b5"/>
+        <g stroke="#bcd6f2" stroke-width="1.5" opacity=".7"><path d="M14 132h22M60 140h30M120 130h26M170 142h34M36 148h18"/></g>
+        <!-- the bridge -->
+        <g stroke="#c8312c" fill="none" stroke-linecap="round">
+          <path d="M-5 122 H235" stroke-width="4"/>
+          <path d="M-5 70 Q30 118 58 66 Q114 124 170 66 Q200 118 235 76" stroke-width="1.8"/>
+          <g stroke-width="1"><path d="M20 99V122M38 105V122M84 98V122M114 108V122M144 98V122M196 104V122M214 98V122"/></g>
+          <path d="M54 62V124M62 62V124M166 62V124M174 62V124" stroke-width="3.6"/>
+          <path d="M54 72H62M54 86H62M54 100H62M166 72H174M166 86H174M166 100H174" stroke-width="2"/>
+        </g>
+      </g>
+      <!-- lettering -->
+      <text x="16" y="30" font-family="IBM Plex Mono, monospace" font-style="italic" font-weight="600" font-size="15" fill="#fffdf7" filter="url(#pc-shadow)">Greetings from</text>
+      <g font-family="IBM Plex Mono, monospace" font-weight="700" font-size="46" text-anchor="middle" style="text-transform: uppercase">
+        <text class="postcard-place" x="115" y="96" textLength="206" lengthAdjust="spacingAndGlyphs"
+              fill="#fffdf7" stroke="#fffdf7" stroke-width="6" stroke-linejoin="round" filter="url(#pc-shadow)">san francisco</text>
+        <text class="postcard-place" x="115" y="96" textLength="206" lengthAdjust="spacingAndGlyphs"
+              fill="url(#pc-photo)" stroke="#1f3a66" stroke-width="1" stroke-linejoin="round">san francisco</text>
+      </g>
+      <!-- white postcard border -->
+      <rect x="5" y="5" width="220" height="145" rx="3" fill="none" stroke="#fffdf7" stroke-width="6"/>
+    </svg>
+  </button>
+
+  <!-- envelope → contact -->
+  <button class="obj" data-open="contact" data-label="say hi"
+          style="--x:84;--y:76;--w:12;--r:9;--mx:56;--my:64.9;--mw:38;">
+    <svg viewBox="0 0 210 140" aria-hidden="true">
+      <rect x="5" y="10" width="200" height="125" rx="4" fill="#f4efe4"/>
+      <path d="M7 14 L105 80 L203 14" stroke="#d9cfbd" stroke-width="3" fill="none"/>
+      <circle cx="105" cy="80" r="13" fill="#e2553f"/>
+      <path d="M99 78 q3-5 6 0 q3-5 6 0 q0 5-6 9 q-6-4-6-9z" fill="#fbf7ee"/>
+    </svg>
+  </button>
+
+  <!-- ===================== BONUS FINDS ===================== -->
+
+  <!-- book pile → TBR. Real covers from Open Library (assets/books/).
+       Last <img> = top of the pile. Swap/reorder freely. -->
+  <button class="obj pile" data-open="books" data-label="my TBR (lol)"
+          style="--x:38;--y:1;--w:15;--r:-2;--mx:56;--my:0.9;--mw:38;">
+    <img class="book" src="assets/books/everything-i-know-about-love.jpg" alt="" style="--bx:0%;--by:24%;--bw:64%;--br:-15deg;--bs:.94;">
+    <img class="book" src="assets/books/jane-eyre.jpg" alt="" style="--bx:32%;--by:19%;--bw:66%;--br:13deg;--bs:.95;">
+    <img class="book" src="assets/books/beloved.jpg" alt="" style="--bx:4%;--by:13%;--bw:66%;--br:-7deg;--bs:.96;">
+    <img class="book" src="assets/books/dune.jpg" alt="" style="--bx:28%;--by:9%;--bw:66%;--br:9deg;--bs:.97;">
+    <img class="book" src="assets/books/wool.jpg" alt="" style="--bx:10%;--by:5%;--bw:66%;--br:-11deg;--bs:.98;">
+    <img class="book" src="assets/books/sunrise-on-the-reaping.jpg" alt="" style="--bx:18%;--by:3%;--bw:64%;--br:3deg;--bs:1;">
+  </button>
+
+  <!-- anatomy textbook → how bodies move. Real cover: Marieb, Human Anatomy -->
+  <button class="obj textbook" data-open="anatomy" data-label="why physical therapy"
+          style="--x:78;--y:3;--w:10;--r:8;--mx:62;--my:16.6;--mw:28;">
+    <img src="assets/books/anatomy.jpg" alt="">
+  </button>
+
+  <!-- scrapbook → dance -->
+  <!-- the real album (product photo) with Christine's dance photos taped in -->
+  <button class="obj album" data-open="dance" data-label="dance scrapbook"
+          style="--x:57.5;--y:33;--w:17;--r:3;--mx:52;--my:35.4;--mw:44;">
+    <img src="assets/objects/scrapbook-album.png" alt="">
+    <img class="snap" src="assets/dance/clock-2008.jpg" alt="" style="--px:11%;--py:8%;--pw:17%;--pr:-5deg;">
+    <img class="snap" src="assets/dance/leap-duet.jpg" alt="" style="--px:28%;--py:40%;--pw:18%;--pr:4deg;">
+    <img class="snap" src="assets/dance/street-arabesque.jpg" alt="" style="--px:56%;--py:7%;--pw:16%;--pr:3deg;">
+    <img class="snap" src="assets/dance/nutcracker-bow.jpg" alt="" style="--px:74%;--py:30%;--pw:19%;--pr:-4deg;">
+  </button>
+
+  <!-- journal → check-ins. Christine's own Leuchtturm (her photo, cut out), with her name on it -->
+  <button class="obj" data-open="journal" data-label="check-ins"
+          style="--x:20;--y:41;--w:11;--r:-2;--mx:5;--my:31.4;--mw:22;--img-r:-6deg;">
+    <img src="assets/objects/leuchtturm-mine.png" alt="">
+    <span class="name-label">if found, please return to<strong>christine chacko</strong></span>
+  </button>
+
+  <!-- glasses → current pair. Warby Parker Blakeley, Peacock Green -->
+  <button class="obj" data-open="glasses" data-label="my current glasses"
+          style="--x:24;--y:25;--w:12;--r:10;--mx:5;--my:14.3;--mw:28;">
+    <img src="assets/objects/glasses-blakeley.png" alt="">
+  </button>
+
+  <!-- watch → gym + running. Apple Watch Series 10 photo (Wikimedia Commons, public domain). -->
+  <button class="obj" data-open="watch" data-label="gym log"
+          style="--x:76;--y:26;--w:3.4;--r:-20;--mx:38;--my:32.0;--mw:9;">
+    <img src="assets/objects/apple-watch-series-10.png" alt="">
+  </button>
+
+  <!-- lip balm. Ole Henriksen Pout Preserve in Citrus Sunshine (product photo, cut out) -->
+  <button class="obj" data-open="chapstick" data-label="favorite lip balm"
+          style="--x:88;--y:45;--w:4.2;--r:30;--mx:76;--my:53.7;--mw:9;">
+    <img src="assets/objects/ole-henriksen-citrus-sunshine.png" alt="">
+  </button>
+
+
+  <p class="proto-note">try dragging things</p>
+  <div class="mat-switches">
+    <button type="button" class="sound-btn" aria-pressed="true">sound: on</button>
+    <button type="button" class="contrast-btn" aria-pressed="false">contrast: normal</button>
+  </div>
+</main>
+
+
+<!-- =====================  THE SHEET (opens on click)  ===================== -->
+<div class="sheet-backdrop" hidden></div>
+<section class="inspect" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <button class="sheet-close" type="button">put it back ✕</button>
+  <div class="sheet"><div class="sheet-body"></div></div>
+</section>
+
+
+<!-- =====================  SHEET CONTENTS  =====================
+     One <template> per object. Edit words here.                 -->
+
+<template id="t-photos" data-kind="film">
+  <h2 id="sheet-title">film photos</h2>
+  <p class="film-note">shot on my Kodak point-and-shoot. scroll the roll →</p>
+  <div class="film-strip">
+    <figure><img src="assets/sf.webp" alt="San Francisco" loading="lazy"><figcaption><span>1A</span> ▸ san francisco</figcaption></figure>
+    <figure><img src="assets/film/golden-gate-car.jpg" alt="The Golden Gate Bridge through a car windshield" loading="lazy"><figcaption><span>2A</span> ▸ golden gate, from the back seat</figcaption></figure>
+    <figure><img src="assets/chicago.webp" alt="Chicago" loading="lazy"><figcaption><span>3A</span> ▸ chicago</figcaption></figure>
+    <figure><img src="assets/sunset.webp" alt="Sunset in Santa Cruz" loading="lazy"><figcaption><span>4A</span> ▸ santa cruz</figcaption></figure>
+    <figure><img src="assets/film/wave.jpg" alt="Two people wading into a breaking wave" loading="lazy"><figcaption><span>5A</span> ▸ catching a wave</figcaption></figure>
+    <figure><img src="assets/film/crystals-window.jpg" alt="Crystals and capiz shells hanging in a shop window" loading="lazy"><figcaption><span>6A</span> ▸ a shop window full of crystals</figcaption></figure>
+    <figure><img src="assets/film/bikes.jpg" alt="People biking past a corner" loading="lazy"><figcaption><span>7A</span> ▸ bikes on a sunny corner</figcaption></figure>
+    <figure><img src="assets/film/fireworks.jpg" alt="A firework against a dark sky" loading="lazy"><figcaption><span>8A</span> ▸ fireworks</figcaption></figure>
+  </div>
+</template>
+
+<template id="t-art">
+  <h2 id="sheet-title">paintings & drawings</h2>
+  <p>Paintings and drawings go here. (Placeholder.)</p>
+  <h3 class="sheet-sub">icons & favicons</h3>
+  <p>Little vector shapes I've drawn in Inkscape: favicons, logo practice, and icons from older versions of this site. Just practice for now, and more to come.</p>
+  <div class="icon-sheet">
+    <figure class="icon-tile"><img src="assets/art/icons/8ptFlower.svg" alt="8-point flower" loading="lazy"><figcaption>8-point flower<span>favicon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/window-favicon.png" alt="six petals" loading="lazy"><figcaption>six petals<span>favicon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/circle_link.svg" alt="circle link" loading="lazy"><figcaption>circle link<span>logo</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/lion_flower.svg" alt="lion flower" loading="lazy"><figcaption>lion flower<span>logo</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/leaf_star.svg" alt="leaf star" loading="lazy"><figcaption>leaf star<span>icon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/tote_star.svg" alt="tote star" loading="lazy"><figcaption>tote star<span>icon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/leaf_s.svg" alt="leaf s" loading="lazy"><figcaption>leaf s<span>icon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/leaf_specks.svg" alt="leaf specks" loading="lazy"><figcaption>leaf specks<span>icon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/leaf_specks2.svg" alt="leaf specks II" loading="lazy"><figcaption>leaf specks II<span>icon</span></figcaption></figure>
+    <figure class="icon-tile"><img src="assets/art/icons/fig_blob.svg" alt="fig blob" loading="lazy"><figcaption>fig blob<span>icon</span></figcaption></figure>
+    <figure class="icon-tile dark"><img src="assets/art/icons/butter_blob_m.svg" alt="butter blob" loading="lazy"><figcaption>butter blob<span>icon</span></figcaption></figure>
+  </div>
+</template>
+
+<template id="t-work" data-kind="finder">
+  <div class="finder">
+    <div class="finder-bar">
+      <span class="lights"><button class="light-close" type="button" aria-label="close the laptop"></button><i></i><i></i></span>
+      <button class="finder-back" type="button" aria-label="back" disabled>‹</button>
+      <h2 id="sheet-title" class="finder-title">things i've built</h2>
+    </div>
+    <div class="finder-main">
+      <nav class="finder-side" aria-label="filter">
+        <p class="side-head">Favorites</p>
+        <button class="side-item on" type="button" data-filter="all">things i've built</button>
+        <p class="side-head">Tags</p>
+        <button class="side-item" type="button" data-filter="overview"><i class="tagdot" style="--dot:#3b82f6"></i>overview ai</button>
+        <button class="side-item" type="button" data-filter="ti"><i class="tagdot" style="--dot:#ef4444"></i>texas instruments</button>
+        <button class="side-item" type="button" data-filter="spec"><i class="tagdot" style="--dot:#f59e0b"></i>spec work</button>
+        <button class="side-item" type="button" data-filter="side"><i class="tagdot" style="--dot:#22c55e"></i>side projects</button>
+      </nav>
+      <div class="folders">
+      <section class="fgroup" data-tag="overview">
+        <h3 class="fgroup-head">overview ai <span>1</span></h3>
+        <div class="fgroup-grid">
+      <article class="folder" data-tag="overview">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>IMTS coffee pod demo</span></button>
+      <div class="folder-inside">
+        <p class="kicker">overview ai · trade show · sept 2026</p>
+        <p>I built the inspection for our booth demo: an OV Spark camera inspecting coffee pods. I shot the video, wrote the LinkedIn post, and ran our whole IMTS presence.</p>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7505993507145441280" target="_blank" rel="noopener">the post, with the demo video ↗</a></li>
+        </ul>
       </div>
-         
-  </body>
+    </article>
+        </div>
+      </section>
+      <section class="fgroup" data-tag="ti">
+        <h3 class="fgroup-head">texas instruments <span>1</span></h3>
+        <div class="fgroup-grid">
+      <article class="folder" data-tag="ti">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>power module campaign</span></button>
+      <div class="folder-inside case">
+        <p class="kicker">texas instruments · brand campaign</p>
+        <p>Showcasing power module ICs and how much modules have improved in size, cost and performance. Internal sales enablement plus external thought leadership.</p>
+        <figure class="work-shot"><a href="assets/work/ti-modules.jpg" target="_blank" rel="noopener"><img src="assets/work/ti-modules.jpg" alt="Power module outside, footprint and inside views" loading="lazy"></a><figcaption>slides from the pitch: why modules, and what changed inside them.</figcaption></figure>
+        <figure class="work-shot"><a href="assets/work/ti-packaging.jpg" target="_blank" rel="noopener"><img src="assets/work/ti-packaging.jpg" alt="New packaging technology and four benefits" loading="lazy"></a></figure>
+        <h4>a first-call pitch</h4>
+        <p>I also turned the story into a first-call pitch for an electrical engineer at a medical device maker who's redesigning a CPAP power board with little board space left, a strict emissions standard and a design review in a few weeks. It walks through their constraints, why a module fits (less board space, cost on par with discrete parts, parts already selected and validated, lower EMI), when discrete parts still win, and closes on picking the right part together.</p>
+        <figure class="work-shot"><a href="assets/work/ti-module-or-discrete.jpg" target="_blank" rel="noopener"><img src="assets/work/ti-module-or-discrete.jpg" alt="When to reach for a module versus discrete parts" loading="lazy"></a><figcaption>the "module or discrete?" slide that closes the pitch.</figcaption></figure>
+        <h4>what I learned</h4>
+        <p>Interest grew faster than technical support could keep up. For the next release, I worked with systems engineering and product to build technical material for sales before the questions came in.</p>
+        <ul class="links">
+          <li><a href="https://www.youtube.com/watch?v=0kiR3Qierq8" target="_blank" rel="noopener">brand partnership ↗</a></li>
+          <li><a href="https://www.ti.com/lit/ta/ssztd45/ssztd45.pdf" target="_blank" rel="noopener">technical article ↗</a></li>
+          <li><a href="https://www.allaboutcircuits.com/industry-articles/six-misconceptions-about-power-modulessay-goodbye-to-trade-offs/" target="_blank" rel="noopener">partner blog ↗</a></li>
+          <li><a href="https://event.on24.com/wcc/r/4429693/CCB2680E454459DACC288C924893AE23" target="_blank" rel="noopener">product webinar ↗</a></li>
+        </ul>
+      </div>
+    </article>
+        </div>
+      </section>
+      <section class="fgroup" data-tag="spec">
+        <h3 class="fgroup-head">spec work <span>3</span></h3>
+        <div class="fgroup-grid">
+      <article class="folder" data-tag="spec">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>launch post + one-pager</span></button>
+      <div class="folder-inside case">
+        <p class="kicker">spec work · product launch · AI agent platform</p>
+        <p>A launch for a new observability dashboard on a platform that runs AI agents for operations teams. The brief: announce it on LinkedIn and make a one-pager.</p>
+        <h4>the post</h4>
+        <blockquote>
+          <p>AI workers are only valuable if you trust them.</p>
+          <p>Today we launched Observability for our AI agents, a dashboard built to help teams quickly spot failures, investigate root causes, and keep improving performance across workflows. Because when you can see how your AI workforce is performing, you can trust it to take on more.</p>
+          <p>Issues are automatically prioritized by recency and criticality, so you know where to look first. Click into any issue to jump straight into the run it affected, with the context you need to fix it faster.</p>
+          <p>AI agents shouldn't just run on their own. They should get better on their own.</p>
+        </blockquote>
+        <figure class="work-shot"><a href="assets/work/agents-storyboard.jpg" target="_blank" rel="noopener"><img src="assets/work/agents-storyboard.jpg" alt="Five-frame storyboard for the launch video" loading="lazy"></a><figcaption>storyboard for the post's video: zoom into the platform, open the dashboard, resolve an issue, end on the promise.</figcaption></figure>
+        <h4>the one-pager</h4>
+        <p><strong>Introducing real-time observability
+ for your AI workforce.</strong> Improve AI worker performance and reduce operational risk at scale.</p>
+        <ul>
+          <li><strong>Address issues fast:</strong> every issue in one place, sorted by recency and criticality.</li>
+          <li><strong>Understand the full picture:</strong> click any issue to see the run it affected, with transcripts, API call logs and workflow context.</li>
+          <li><strong>Drive continuous improvement:</strong> close the loop between human feedback and the agents improving themselves.</li>
+        </ul>
+        <figure class="work-shot"><a href="assets/work/agents-onepager.jpg" target="_blank" rel="noopener"><img src="assets/work/agents-onepager.jpg" alt="The launch one-pager with a dashboard mockup" loading="lazy"></a><figcaption>the one-pager, with a mockup of the dashboard.</figcaption></figure>
+        <p class="aside">Spec work: made for a job application. Company name, links and their own numbers left out on purpose.</p>
+      </div>
+    </article>
+      <article class="folder" data-tag="spec">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>other take-homes</span></button>
+      <div class="folder-inside case">
+        <p class="kicker">spec work · two more interview exercises</p>
+        <p>Two shorter take-homes: a growth plan for software contractors use to bid on jobs, and positioning for power equipment in AI data centers.</p>
+
+        <h3 class="case-part">1 · a testimonial-led growth plan</h3>
+        <p>For bidding software used by trade contractors. The idea: happy customers become the case studies that bring in the next customers, so three channels feed each other like gears on one timing chain.</p>
+        <figure class="work-shot"><a href="assets/work/trades-timing-chain.jpg" target="_blank" rel="noopener"><img src="assets/work/trades-timing-chain.jpg" alt="Diagram of SEO, paid and lifecycle as three gears on one chain" loading="lazy"></a><figcaption>SEO is the foundation, paid is the engine, lifecycle closes the loop.</figcaption></figure>
+        <ul>
+          <li><strong>SEO:</strong> case studies from customer stories that show people using the tool, a demo for each trade, how-to docs, and a LinkedIn post every two weeks.</li>
+          <li><strong>Paid:</strong> search and LinkedIn ads by trade and job title, plus trade publications and podcasts.</li>
+          <li><strong>Lifecycle:</strong> follow up on demos that didn't buy, offer a referral discount, and interview customers for the next round of content.</li>
+        </ul>
+        <p>The main number is <strong>cost per demo</strong> (ad spend ÷ demos), with goals to cut it ~15% by day 60 and ~25% by day 90 while referrals grow from 3% to 6% of demos.</p>
+
+        <h3 class="case-part">2 · positioning AI data center power</h3>
+        <p>Positioning and a one-pager for floor-standing power distribution units built for AI data centers, from a maker that could ship them months faster than legacy suppliers. AI is pushing power demand past capacity while deployment timelines shrink, so the pitch isn't a better lead time. It's helping customers hit their launch dates.</p>
+        <p><em>UL-certified floor PDUs engineered for AI workloads, delivered fast, so you hit your deployment timeline without giving up power capacity or reliability.</em> Three pillars: fast deployment, high capacity and performance, and field-proven reliability.</p>
+        <figure class="work-shot"><a href="assets/work/pdu-onepager.jpg" target="_blank" rel="noopener"><img src="assets/work/pdu-onepager.jpg" alt="The PDU one-pager" loading="lazy"></a><figcaption>the one-pager, written for business and engineering readers. Logo and spec values blurred.</figcaption></figure>
+
+        <p class="aside">Spec work: made for job applications. Company names, links and their own numbers left out on purpose.</p>
+      </div>
+    </article>
+      <article class="folder" data-tag="spec">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>3D utility mapping campaign</span></button>
+      <div class="folder-inside case">
+        <p class="kicker">spec work · campaign playbook · 3D mapping for utilities</p>
+        <p>A 13-week campaign for software that automatically builds 3D maps of power lines, poles and substations: work that takes utilities weeks with traditional tools. Grids are under pressure from data centers, EVs and extreme weather, and accurate maps are how utilities plan upgrades.</p>
+        <h4>goals</h4>
+        <p>Make grid leaders aware that automated 3D mapping exists, bring them to a new utility landing page, and turn first conversations into demos.</p>
+        <figure class="work-shot"><a href="assets/work/mapping-funnel.jpg" target="_blank" rel="noopener"><img src="assets/work/mapping-funnel.jpg" alt="Funnel from awareness to loyalty" loading="lazy"></a><figcaption>the funnel: awareness, consideration, conversion, loyalty.</figcaption></figure>
+        <h4>who it's for</h4>
+        <ol>
+          <li><strong>Directors and VPs of engineering, maintenance and construction at utilities.</strong> They decide whether new tech is worth it, and they're under pressure to modernize aging infrastructure with little downtime.</li>
+          <li><strong>GIS analysts and technicians.</strong> They'd use it every day and give the final technical yes or no. Their current tools are slow, manual and error-prone.</li>
+        </ol>
+        <h4>content plan</h4>
+        <ul>
+          <li><strong>For the sales team:</strong> an InMail template for utility GIS leaders, competitive messaging, a database of success stories, a demo script, and a post-demo summary sheet with example ROI.</li>
+          <li><strong>For the market:</strong> a utility landing page, a 30-second demo recording of pole and wire mapping, a case study on a large utility's modernization, a customer testimonial, an interview with a utility expert, and email updates.</li>
+        </ul>
+        <figure class="work-shot"><a href="assets/work/mapping-timeline.jpg" target="_blank" rel="noopener"><img src="assets/work/mapping-timeline.jpg" alt="13-week content release timeline across channels" loading="lazy"></a><figcaption>the 13-week release timeline, by channel.</figcaption></figure>
+        <h4>success metrics</h4>
+        <ul>
+          <li><strong>Week 4:</strong> 15% response rate on cold outreach.</li>
+          <li><strong>Week 8:</strong> 50% more monthly homepage views, 5% more "get started" questionnaires.</li>
+          <li><strong>Week 12:</strong> 30% of conversations become demos, 20% outreach response, 5 demos turn into sales opportunities.</li>
+        </ul>
+        <h4>budget and risk</h4>
+        <p>About $1,950 for three months: a sales prospecting subscription, an email tool and one testimonial video shoot. Everything else is made in-house. The risk is betting an early-stage company on one sector, so I'd run this alongside campaigns for other sectors like telecom and transportation.</p>
+        <h4>landing page mockup</h4>
+        <figure class="work-shot"><a href="assets/work/mapping-landing.jpg" target="_blank" rel="noopener"><img src="assets/work/mapping-landing.jpg" alt="Wireframe of the utility landing page and resources section" loading="lazy"></a><figcaption>wireframe for the utility landing page. Names blurred.</figcaption></figure>
+        <p class="aside">Spec work: made for a job application. Company name, links and their own numbers left out on purpose.</p>
+      </div>
+    </article>
+        </div>
+      </section>
+      <section class="fgroup" data-tag="side">
+        <h3 class="fgroup-head">side projects <span>2</span></h3>
+        <div class="fgroup-grid">
+      <article class="folder" data-tag="side">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>battlecard generator</span></button>
+      <div class="folder-inside">
+        <p class="kicker">side project · tool</p>
+        <p>A tool that builds competitive battlecards. (Placeholder: more about it coming.)</p>
+      </div>
+    </article>
+      <article class="folder" data-tag="side">
+        <button class="folder-tab" type="button"><svg class="ficon" viewBox="0 0 64 50" aria-hidden="true"><path d="M3 7a4 4 0 0 1 4-4h15l6 5h29a4 4 0 0 1 4 4v4H3z" fill="#5aa9ec"/><rect x="3" y="12" width="58" height="35" rx="4" fill="#84c1f5"/></svg><span>this website</span></button>
+      <div class="folder-inside">
+        <p class="kicker">side project · always under construction</p>
+        <p>The table you're looking at. Everything on it is something of mine.</p>
+      </div>
+    </article>
+        </div>
+      </section>
+      </div>
+    <p class="finder-status"><span class="finder-count">7</span> items</p>
+  </div>
+</template>
+
+<template id="t-about" data-kind="polaroid">
+  <img class="pol-photo" src="assets/me-polaroid.jpg" alt="Christine smiling and holding a pastry, with the Bay Bridge behind her">
+  <div class="pol-text">
+    <h2 id="sheet-title">hi, i'm christine</h2>
+    <p>I have a lot of hobbies. I pick them up, put them down, and pick them back up again, and plenty of them never get finished. But every so often I have the energy to really see something through, and those end up being the things I'm proudest of.</p>
+    <p>Everything on this table is something that brings me joy right now. It'll change as I pick up new hobbies and drop old ones, so check back in sometimes. And if anything here sparks joy or inspires you, feel free to send me a note!</p>
+  </div>
+</template>
+
+<template id="t-patterns" data-kind="notebook" data-page="34">
+  <h2 id="sheet-title">crochet patterns</h2>
+  <p>Patterns I love will live here. Coming soon!</p>
+  <p class="entry-date" style="margin-top:2rem">about that yarn</p>
+  <p>It's 100% silk from Knitting for Olive, and I'm finally starting to use it this winter break.</p>
+</template>
+
+<template id="t-where" data-kind="postcard">
+  <img class="pc-big" src="" alt="A vintage postcard reading Greetings from San Francisco">
+  <h2 id="sheet-title" class="pc-caption">currently in <span class="where-place">san francisco</span></h2>
+</template>
+
+<template id="t-contact">
+  <h2 id="sheet-title">say hi</h2>
+  <p>Write me a letter, or find me on <a href="https://www.linkedin.com/in/christinechacko" target="_blank" rel="noopener">LinkedIn ↗</a>.</p>
+  <!-- Sends through Christine's Formspree form (the same one the current site uses). -->
+  <form class="letter" action="https://formspree.io/f/mdawgjdg" method="POST">
+    <input type="hidden" name="_subject" value="a letter from your website">
+    <!-- spam trap: people never see or fill this; bots do -->
+    <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
+    <label class="letter-greeting" for="letter-message">dear christine,</label>
+    <textarea id="letter-message" name="message" required maxlength="2000" rows="7" placeholder="i love your table..."></textarea>
+    <div class="letter-from">
+      <label>from <input type="text" name="name" required maxlength="80" placeholder="your name"></label>
+      <label>reply to <input type="email" name="email" required maxlength="120" placeholder="you@email.com"></label>
+    </div>
+    <div class="seal-row">
+      <p class="seal-hint">press the stamp into the wax to send</p>
+      <button type="submit" class="letter-send seal" aria-label="seal and send the letter">
+        <svg class="wax" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="wax-fill" cx="42%" cy="38%" r="70%">
+              <stop offset="0" stop-color="#c2362e"/><stop offset=".55" stop-color="#9c231d"/><stop offset="1" stop-color="#6e1411"/>
+            </radialGradient>
+          </defs>
+          <path d="M105.7 60.0 C106.1 64.2 105.3 68.7 104.5 73.1 C103.8 77.5 103.6 82.9 101.2 86.5 C98.8 90.1 93.1 90.9 90.0 94.6 C86.8 98.3 86.1 107.1 82.2 108.6 C78.2 110.0 71.0 103.8 66.2 103.3 C61.4 102.9 57.7 105.7 53.4 105.6 C49.2 105.5 44.7 104.2 40.5 102.7 C36.4 101.1 31.3 99.5 28.5 96.3 C25.7 93.1 25.6 87.3 23.7 83.3 C21.8 79.4 18.3 76.5 17.2 72.6 C16.0 68.7 17.4 64.4 16.9 60.0 C16.3 55.6 14.0 51.2 13.8 46.4 C13.6 41.7 13.5 35.6 15.8 31.6 C18.1 27.6 23.7 25.4 27.7 22.7 C31.6 20.0 35.3 16.7 39.5 15.2 C43.8 13.7 48.6 14.6 53.3 13.4 C58.0 12.2 63.4 6.8 67.5 8.1 C71.5 9.4 73.9 18.4 77.7 21.2 C81.5 24.1 87.2 22.5 90.3 25.1 C93.3 27.7 94.1 33.0 96.1 36.8 C98.1 40.6 100.5 43.8 102.1 47.7 C103.6 51.5 105.3 55.8 105.7 60.0Z" fill="url(#wax-fill)"/>
+          <path d="M105.7 60.0 C106.1 64.2 105.3 68.7 104.5 73.1 C103.8 77.5 103.6 82.9 101.2 86.5 C98.8 90.1 93.1 90.9 90.0 94.6 C86.8 98.3 86.1 107.1 82.2 108.6 C78.2 110.0 71.0 103.8 66.2 103.3 C61.4 102.9 57.7 105.7 53.4 105.6 C49.2 105.5 44.7 104.2 40.5 102.7 C36.4 101.1 31.3 99.5 28.5 96.3 C25.7 93.1 25.6 87.3 23.7 83.3 C21.8 79.4 18.3 76.5 17.2 72.6 C16.0 68.7 17.4 64.4 16.9 60.0 C16.3 55.6 14.0 51.2 13.8 46.4 C13.6 41.7 13.5 35.6 15.8 31.6 C18.1 27.6 23.7 25.4 27.7 22.7 C31.6 20.0 35.3 16.7 39.5 15.2 C43.8 13.7 48.6 14.6 53.3 13.4 C58.0 12.2 63.4 6.8 67.5 8.1 C71.5 9.4 73.9 18.4 77.7 21.2 C81.5 24.1 87.2 22.5 90.3 25.1 C93.3 27.7 94.1 33.0 96.1 36.8 C98.1 40.6 100.5 43.8 102.1 47.7 C103.6 51.5 105.3 55.8 105.7 60.0Z" fill="none" stroke="#5a0f0c" stroke-opacity=".35" stroke-width="1.2"/>
+          <ellipse cx="46" cy="40" rx="16" ry="7" fill="#fff" opacity=".14" transform="rotate(-28 46 40)"/>
+          <!-- the impression, shown once stamped -->
+          <g class="impression">
+            <circle cx="60" cy="60" r="31" fill="#861a15"/>
+            <circle cx="60" cy="60" r="31" fill="none" stroke="#5d100d" stroke-width="2.4"/>
+            <circle cx="60" cy="60" r="26" fill="none" stroke="#c4463c" stroke-width=".9" stroke-dasharray="2 2.4"/>
+            <text x="60" y="70" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-style="italic" font-weight="600" font-size="30" fill="#5d100d">cc</text>
+            <text x="60.8" y="70.8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-style="italic" font-weight="600" font-size="30" fill="#d0574b" opacity=".45">cc</text>
+          </g>
+        </svg>
+        <!-- the brass stamp, seen from above as it comes down -->
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="stamp-wood" cx="40%" cy="35%" r="70%">
+              <stop offset="0" stop-color="#8a5a35"/><stop offset="1" stop-color="#3e2413"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="36" fill="#b28a3c"/>
+          <circle cx="60" cy="60" r="36" fill="none" stroke="#7a5a1e" stroke-width="2"/>
+          <circle cx="60" cy="60" r="27" fill="url(#stamp-wood)"/>
+          <ellipse cx="51" cy="50" rx="9" ry="5" fill="#fff" opacity=".18" transform="rotate(-30 51 50)"/>
+        </svg>
+      </button>
+    </div>
+    <p class="letter-status" role="status"></p>
+  </form>
+</template>
+
+<!-- bonus finds -->
+
+<template id="t-books">
+  <h2 id="sheet-title">my TBR</h2>
+  <p>Books I fully intend to read. I will probably never read them.</p>
+  <p class="kicker-line">currently (trying to) read</p>
+  <ul class="cover-grid">
+      <li><a href="https://www.goodreads.com/search?q=Sunrise+on+the+Reaping+Suzanne+Collins" target="_blank" rel="noopener">
+        <img src="assets/books/sunrise-on-the-reaping.jpg" alt="" loading="lazy">
+        <span class="cover-title">Sunrise on the Reaping</span><span class="cover-author">Suzanne Collins</span><span class="aside">a few pages in</span></a></li>
+  </ul>
+  <p class="kicker-line">someday</p>
+  <ul class="cover-grid">
+      <li><a href="https://www.goodreads.com/search?q=I+Want+to+Die+but+I+Want+to+Eat+Tteokbokki+Baek+Sehee" target="_blank" rel="noopener">
+        <img src="assets/books/tteokbokki.jpg" alt="" loading="lazy">
+        <span class="cover-title">I Want to Die but I Want to Eat Tteokbokki</span><span class="cover-author">Baek Sehee</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=My+Year+of+Rest+and+Relaxation+Ottessa+Moshfegh" target="_blank" rel="noopener">
+        <img src="assets/books/rest-and-relaxation.jpg" alt="" loading="lazy">
+        <span class="cover-title">My Year of Rest and Relaxation</span><span class="cover-author">Ottessa Moshfegh</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=Beloved+Toni+Morrison" target="_blank" rel="noopener">
+        <img src="assets/books/beloved.jpg" alt="" loading="lazy">
+        <span class="cover-title">Beloved</span><span class="cover-author">Toni Morrison</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=One+Flew+Over+the+Cuckoo%27s+Nest+Ken+Kesey" target="_blank" rel="noopener">
+        <img src="assets/books/cuckoos-nest.jpg" alt="" loading="lazy">
+        <span class="cover-title">One Flew Over the Cuckoo&#x27;s Nest</span><span class="cover-author">Ken Kesey</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=The+Host+Stephenie+Meyer" target="_blank" rel="noopener">
+        <img src="assets/books/the-host.jpg" alt="" loading="lazy">
+        <span class="cover-title">The Host</span><span class="cover-author">Stephenie Meyer</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=All+My+Sons+Arthur+Miller" target="_blank" rel="noopener">
+        <img src="assets/books/all-my-sons.jpg" alt="" loading="lazy">
+        <span class="cover-title">All My Sons</span><span class="cover-author">Arthur Miller</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=Brave+New+World+Aldous+Huxley" target="_blank" rel="noopener">
+        <img src="assets/books/brave-new-world.jpg" alt="" loading="lazy">
+        <span class="cover-title">Brave New World</span><span class="cover-author">Aldous Huxley</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=Jane+Eyre+Charlotte+Bront%C3%AB" target="_blank" rel="noopener">
+        <img src="assets/books/jane-eyre.jpg" alt="" loading="lazy">
+        <span class="cover-title">Jane Eyre</span><span class="cover-author">Charlotte Brontë</span><span class="aside">technically read one page</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=A+Beast+Slinks+Towards+Beijing+Alice+Evelyn+Yang" target="_blank" rel="noopener">
+        <img src="assets/books/beast-beijing.jpg" alt="" loading="lazy">
+        <span class="cover-title">A Beast Slinks Towards Beijing</span><span class="cover-author">Alice Evelyn Yang</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=Wool+Hugh+Howey" target="_blank" rel="noopener">
+        <img src="assets/books/wool.jpg" alt="" loading="lazy">
+        <span class="cover-title">Wool</span><span class="cover-author">Hugh Howey</span><span class="aside">want to read so bad</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=The+Kite+Runner+Khaled+Hosseini" target="_blank" rel="noopener">
+        <img src="assets/books/kite-runner.jpg" alt="" loading="lazy">
+        <span class="cover-title">The Kite Runner</span><span class="cover-author">Khaled Hosseini</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=Dune+Frank+Herbert" target="_blank" rel="noopener">
+        <img src="assets/books/dune.jpg" alt="" loading="lazy">
+        <span class="cover-title">Dune</span><span class="cover-author">Frank Herbert</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=The+Road+Cormac+McCarthy" target="_blank" rel="noopener">
+        <img src="assets/books/the-road.jpg" alt="" loading="lazy">
+        <span class="cover-title">The Road</span><span class="cover-author">Cormac McCarthy</span></a></li>
+      <li><a href="https://www.goodreads.com/search?q=Everything+I+Know+About+Love+Dolly+Alderton" target="_blank" rel="noopener">
+        <img src="assets/books/everything-i-know-about-love.jpg" alt="" loading="lazy">
+        <span class="cover-title">Everything I Know About Love</span><span class="cover-author">Dolly Alderton</span></a></li>
+  </ul>
+  <p class="aside credit">Covers via Open Library.</p>
+</template>
+
+<template id="t-anatomy" data-kind="book" data-page="2">
+  <p class="run-head"><span>notes</span><span>why physical therapy</span></p>
+  <h2 id="sheet-title">why physical therapy</h2>
+  <p class="aside">Some scattered thoughts, not a textbook. I don't know much anatomy yet. That's what this book is for.</p>
+  <ul class="pt-notes">
+    <li>I danced ballet for ten years. Dance taught me to pay attention to how my body moves long before I knew that was something you could study.</li>
+    <li>I tore my ACL in college and went through reconstruction and rehab. That's when I learned how much pain and injury can chip away at everyday life.</li>
+    <li>As my parents have gotten older, I've watched aches and injuries make everyday things harder for them too.</li>
+    <li>Even after I started working in tech, helping people stay strong and mobile was the thing I kept coming back to.</li>
+    <li>I love science, strength training and movement, and physical therapy is where all three meet.</li>
+    <li>The kind of care I want to learn: teaching people the why behind their exercises, so they can keep going on their own.</li>
+  </ul>
+  <p class="aside">This is Marieb's <em>Human Anatomy</em>, the textbook for one of the prerequisite classes.</p>
+</template>
+
+<template id="t-dance">
+  <h2 id="sheet-title">dance scrapbook</h2>
+  <p>I grew up in ballet. It's a big part of why I care about how bodies move.</p>
+  <!-- sticker artwork, reused with <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="stk-sun" viewBox="0 0 100 100">
+        <g stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+          <path d="M50 4 L58 24 L76 14 L74 36 L96 38 L80 52 L96 66 L74 66 L78 88 L58 78 L50 96 L42 78 L22 88 L26 66 L4 66 L20 52 L4 38 L26 36 L24 14 L42 24 Z" fill="#f3a93b"/>
+          <circle cx="50" cy="51" r="20" fill="#f6d24a"/>
+        </g>
+      </symbol>
+      <symbol id="stk-sparkle" viewBox="0 0 100 100">
+        <path d="M50 4 Q56 44 96 50 Q56 56 50 96 Q44 56 4 50 Q44 44 50 4Z" fill="#f6d24a" stroke="#fff" stroke-width="6" paint-order="stroke"/>
+      </symbol>
+      <symbol id="stk-snowflake" viewBox="0 0 100 100">
+        <g stroke-linecap="round" fill="none">
+          <g stroke="#fff" stroke-width="16"><path d="M50 8V92M14 29L86 71M14 71L86 29"/></g>
+          <g stroke="#7fb6d9" stroke-width="7">
+            <path d="M50 8V92M14 29L86 71M14 71L86 29"/>
+            <path d="M40 16L50 26L60 16M40 84L50 74L60 84M16 42L29 38L25 25M84 58L71 62L75 75M16 58L29 62L25 75M84 42L71 38L75 25"/>
+          </g>
+        </g>
+      </symbol>
+      <symbol id="stk-confetti" viewBox="0 0 100 100">
+        <g stroke="#fff" stroke-width="3" paint-order="stroke">
+          <rect x="10" y="14" width="12" height="6" fill="#e6898a" transform="rotate(25 16 17)"/>
+          <rect x="44" y="6" width="12" height="6" fill="#2f5fd0" transform="rotate(-30 50 9)"/>
+          <circle cx="78" cy="20" r="5" fill="#f3c64b"/>
+          <rect x="24" y="44" width="12" height="6" fill="#f3c64b" transform="rotate(60 30 47)"/>
+          <circle cx="60" cy="40" r="4.5" fill="#e6898a"/>
+          <rect x="74" y="58" width="12" height="6" fill="#7fb6d9" transform="rotate(10 80 61)"/>
+          <circle cx="16" cy="78" r="5" fill="#7fb6d9"/>
+          <rect x="44" y="76" width="12" height="6" fill="#c8312c" transform="rotate(-50 50 79)"/>
+        </g>
+      </symbol>
+      <symbol id="stk-star" viewBox="0 0 100 100">
+        <path d="M50 6L62 36L94 38L69 58L78 90L50 72L22 90L31 58L6 38L38 36Z" fill="#e6898a" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/>
+      </symbol>
+      <symbol id="stk-clock" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="#fdf3e4" stroke="#fff" stroke-width="10" paint-order="stroke"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#b8862f" stroke-width="6"/>
+        <g stroke="#3a2a1a" stroke-width="5" stroke-linecap="round"><path d="M50 50V24M50 50L68 60"/></g>
+        <g fill="#3a2a1a"><circle cx="50" cy="16" r="3"/><circle cx="84" cy="50" r="3"/><circle cx="50" cy="84" r="3"/><circle cx="16" cy="50" r="3"/></g>
+      </symbol>
+      <symbol id="stk-rose" viewBox="0 0 100 100">
+        <g stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+          <path d="M50 52 Q48 74 52 96" fill="none" stroke="#3d7a4a" stroke-width="5"/>
+          <path d="M51 76 Q66 66 74 72 Q64 84 51 80Z" fill="#4f9a5d"/>
+          <path d="M28 30 Q30 10 50 12 Q70 10 72 30 Q74 52 50 56 Q26 52 28 30Z" fill="#c8312c"/>
+          <path d="M40 26 Q50 16 60 26 Q58 40 50 42 Q40 40 40 26Z" fill="#e0524c" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="stk-tombstone" viewBox="0 0 100 100">
+        <path d="M18 96V42Q18 8 50 8Q82 8 82 42V96Z" fill="#c9c4ba" stroke="#fff" stroke-width="7" paint-order="stroke"/>
+        <text x="50" y="58" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="26" fill="#5b554b">RIP</text>
+      </symbol>
+      <symbol id="stk-bow" viewBox="0 0 100 100">
+        <g stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" fill="#f2a7b9">
+          <path d="M50 46 Q26 20 10 32 Q4 52 50 52Z"/>
+          <path d="M50 46 Q74 20 90 32 Q96 52 50 52Z"/>
+          <path d="M46 52 L30 90 L40 86 L48 94 L50 54Z"/>
+          <path d="M54 52 L70 90 L60 86 L52 94 L50 54Z"/>
+          <circle cx="50" cy="49" r="8" fill="#e6898a"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="scrapbook">
+    <div class="scrap-col">
+      <figure style="--t:1.5deg; --tape:#f3c64b;">
+        <img src="assets/dance/leap-duet.jpg" alt="Christine and another dancer mid-leap in orange costumes against a blue backdrop" loading="lazy">
+        <figcaption><i>Summer Solstice</i>, Regional Dance America festival</figcaption>
+        <svg class="stk" style="--sx:-22px;--sy:-18px;--ss:64px;--sr:-10deg;" aria-hidden="true"><use href="#stk-sun"/></svg><svg class="stk" style="--sx:calc(100% - 30px);--sy:38%;--ss:40px;--sr:20deg;" aria-hidden="true"><use href="#stk-sun"/></svg><svg class="stk" style="--sx:84%;--sy:-12px;--ss:30px;--sr:0deg;" aria-hidden="true"><use href="#stk-sparkle"/></svg>
+      </figure>
+      <figure style="--t:-1.5deg; --tape:#a9d4d3;">
+        <img src="assets/dance/nutcracker-bow.jpg" alt="Christine as the Snow Queen in a white tutu, taking a bow with the cast" loading="lazy">
+        <figcaption>Snow Queen in <i>The Nutcracker</i>, circa 20-something</figcaption>
+        <svg class="stk" style="--sx:-20px;--sy:-16px;--ss:52px;--sr:12deg;" aria-hidden="true"><use href="#stk-snowflake"/></svg><svg class="stk" style="--sx:calc(100% - 26px);--sy:30%;--ss:36px;--sr:-20deg;" aria-hidden="true"><use href="#stk-snowflake"/></svg><svg class="stk" style="--sx:-12px;--sy:62%;--ss:28px;--sr:30deg;" aria-hidden="true"><use href="#stk-snowflake"/></svg><svg class="stk" style="--sx:78%;--sy:-14px;--ss:24px;--sr:0deg;" aria-hidden="true"><use href="#stk-snowflake"/></svg>
+      </figure>
+      <figure style="--t:1deg; --tape:#f2a7b9;">
+        <img src="assets/dance/pointe-shoe-pile.jpg" alt="A pile of worn-out pointe shoes and ribbons on a wood floor" loading="lazy">
+        <figcaption>pointe shoe graveyard</figcaption>
+        <svg class="stk" style="--sx:calc(100% - 40px);--sy:calc(100% - 92px);--ss:58px;--sr:8deg;" aria-hidden="true"><use href="#stk-tombstone"/></svg><svg class="stk" style="--sx:-20px;--sy:-14px;--ss:54px;--sr:-14deg;" aria-hidden="true"><use href="#stk-bow"/></svg>
+      </figure>
+    </div>
+    <div class="scrap-col">
+      <figure style="--t:-2deg; --tape:#f2a7b9;">
+        <img src="assets/dance/clock-2008.jpg" alt="Christine as a kid in a brown velvet costume, posing for a 2008 studio portrait" loading="lazy">
+        <figcaption>a clock in <i>Beauty and the Beast</i>, 2008</figcaption>
+        <svg class="stk" style="--sx:calc(100% - 38px);--sy:-20px;--ss:60px;--sr:10deg;" aria-hidden="true"><use href="#stk-clock"/></svg><svg class="stk" style="--sx:-22px;--sy:58%;--ss:50px;--sr:-12deg;" aria-hidden="true"><use href="#stk-rose"/></svg>
+      </figure>
+      <figure style="--t:2deg; --tape:#f3c64b;">
+        <img src="assets/dance/street-arabesque.jpg" alt="Black-and-white photo of Christine en pointe in a tutu against an old wooden storefront" loading="lazy">
+        <figcaption>senior pictures!</figcaption>
+        <svg class="stk" style="--sx:-26px;--sy:-24px;--ss:80px;--sr:0deg;" aria-hidden="true"><use href="#stk-confetti"/></svg><svg class="stk" style="--sx:calc(100% - 50px);--sy:56%;--ss:72px;--sr:140deg;" aria-hidden="true"><use href="#stk-confetti"/></svg><svg class="stk" style="--sx:calc(100% - 30px);--sy:-18px;--ss:44px;--sr:12deg;" aria-hidden="true"><use href="#stk-star"/></svg>
+      </figure>
+    </div>
+  </div>
+</template>
+
+<template id="t-journal" data-kind="notebook" data-page="12">
+  <h2 id="sheet-title">check-ins</h2>
+  <div class="entry">
+    <p class="entry-date">dec 11, 2026</p>
+    <p>hi! this is the first edition of my tablescape page. I hope you have fun clicking around.</p>
+  </div>
+</template>
+
+<template id="t-glasses" data-kind="case">
+  <img class="case-glasses" src="assets/objects/glasses-blakeley.png" alt="">
+  <h2 id="sheet-title">my current glasses</h2>
+  <p>Warby Parker Blakeley in Peacock Green. I'll update this when I get a new pair.</p>
+</template>
+
+<template id="t-watch">
+  <div class="gym-head">
+    <div>
+      <h2 id="sheet-title">gym log</h2>
+      <p>I track lifting in Hevy. Here's what I've been up to lately.</p>
+    </div>
+    <div class="gym-chart"></div>
+  </div>
+  <!-- filled in by script.js from assets/data/hevy.json (made by tools/fetch_hevy.py) -->
+  <div class="hevy" aria-live="polite"><p class="aside">loading workouts…</p></div>
+</template>
+
+<template id="t-chapstick" data-kind="pocket">
+  <div class="pocket-scene">
+    <img class="pocket-balm" src="assets/objects/ole-henriksen-citrus-sunshine.png" alt="">
+    <svg class="pocket" viewBox="0 0 400 380" aria-hidden="true">
+      <path d="M20 24 H380 V256 L200 356 L20 256 Z" fill="#2f4a73"/>
+      <path d="M20 24 H380 V256 L200 356 L20 256 Z" fill="url(#twill)" opacity=".5"/>
+      <defs><pattern id="twill" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="6" fill="#4a6898"/></pattern></defs>
+      <g fill="none" stroke="#e0a63a" stroke-width="2.6" stroke-dasharray="8 5" stroke-linecap="round">
+        <path d="M20 46 H380"/><path d="M20 56 H380"/>
+        <path d="M36 70 V246 L200 336 L364 246 V70"/><path d="M46 70 V240 L200 324 L354 240 V70"/>
+      </g>
+    </svg>
+    <div class="pocket-tag">
+      <h2 id="sheet-title">favorite lip balm</h2>
+      <p>Ole Henriksen Pout Preserve in Citrus Sunshine, the yellow one. It's been my favorite for a long time and it's always in a pocket somewhere.</p>
+    </div>
+  </div>
+</template>
+
+</body>
 </html>

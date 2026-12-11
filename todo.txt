@@ -1,2 +1,0 @@
-*add battlecard project
-*add website logos to design tab

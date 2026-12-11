@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>font options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <script src="fonts.js"></script>
+  <style>
+    body { margin: 0; padding: 2rem; background: #e8e1d3; font-family: "Instrument Sans", system-ui, sans-serif; color: #1f1d1a; }
+    header { max-width: 1100px; margin: 0 auto 1.5rem; }
+    header h1 { font-size: 1.6rem; margin: 0 0 .3rem; }
+    header p { margin: 0; color: #6b5d4d; max-width: 60ch; line-height: 1.5; }
+    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
+
+    .card { background: #a9d4d3; border-radius: 14px; padding: 1rem; display: grid; gap: .8rem; }
+    .meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-size: .8rem; color: #23415a; }
+    .meta b { font-size: .95rem; }
+    .meta a { color: #23415a; white-space: nowrap; font-weight: 600; }
+    .note { font-size: .8rem; color: #23415a; margin-top: -.5rem; }
+
+    /* a little piece of the table, in this card's fonts */
+    .sample { background: #fffdf7; border-radius: 6px; padding: 1rem 1.1rem; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+    .sample h2 { font-family: var(--accent); font-weight: var(--aw); font-size: calc(2.6rem * var(--scale)); line-height: 1.05; margin: 0 0 .4rem; }
+    .sample p { font-family: var(--body); font-size: .92rem; line-height: 1.5; margin: 0 0 .8rem; }
+    .row { display: flex; gap: .8rem; align-items: flex-start; }
+    figure { margin: 0; background: #fff; padding: 5px 5px 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); transform: rotate(-1.5deg); width: 46%; }
+    figure img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+    figcaption { font-family: var(--accent); font-weight: var(--aw); font-size: calc(1.1rem * var(--scale)); text-align: center; line-height: 2; }
+    .tag { font-family: var(--accent); font-weight: var(--aw); font-size: calc(1.4rem * var(--scale)); background: #fff; padding: .2em .55em .3em; border-radius: 3px; box-shadow: 1px 2px 0 rgba(0,0,0,.15); display: inline-block; transform: rotate(2deg); }
+    .sticker { font-family: var(--body); font-size: .72rem; color: #6b5d4d; text-align: center; background: #f6d8db; padding: .7rem; border-radius: 4px; margin-top: .6rem; }
+    .sticker strong { display: block; color: #1f1d1a; font-size: 1.05rem; font-weight: 600; }
+    .spy { font-family: var(--accent); font-weight: var(--awl); font-size: calc(1.05rem * var(--scale)); line-height: 1.35; margin-top: .8rem; border-top: 2px solid #e6898a; padding-top: .4rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>font options for the table</h1>
+    <p>Each card is a little piece of the site in one font pairing: a sheet title, body text, a photo caption, a hover tag, the I Spy card, and your name sticker.
+       "try it on the table" opens the real page in that font. Your own handwriting is an option too: the Calligraphr template in your Projects folder turns it into a font.</p>
+  </header>
+  <main class="grid" id="grid"></main>
+
+  <script>
+    const grid = document.getElementById("grid");
+    FONT_OPTIONS.forEach(opt => {
+      loadFont(opt);
+      const card = document.createElement("section");
+      card.className = "card";
+      card.style.cssText = `--accent:${opt.accent};--body:${opt.body};--aw:${opt.accentWeight};--awl:${opt.lightWeight};--scale:${opt.scale};`;
+      card.innerHTML = `
+        <div class="meta"><b>${opt.id.toUpperCase()} · ${opt.name}</b><a href="index.html?font=${opt.id}">try it on the table →</a></div>
+        <div class="note">${opt.note}</div>
+        <div class="sample">
+          <h2>film photos</h2>
+          <p>Shot on film. A few places, a few moments. Books I fully intend to read and probably never will.</p>
+          <div class="row">
+            <figure><img src="assets/film/wave.jpg" alt=""><figcaption>catching a wave</figcaption></figure>
+            <div><span class="tag">my TBR (lol)</span>
+              <div class="sticker">if found, please return to<strong>christine chacko</strong></div></div>
+          </div>
+          <div class="spy">I spy… a camera on a pile of prints,<br>yarn saved for a winter project,<br>and a letter for you.</div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
